@@ -1,0 +1,68 @@
+<ion-content class="mainBackground">
+  <ion-header>
+    <div class="mainHeader_div">
+      <div class="mainHeader">
+        <div class="left">
+          <ion-icon class="back_icon" name="chevron-back-outline" (click)="goBack()"></ion-icon>
+          <p *ngIf="!winningUserId" class="cart_text">{{'Edit Profile' | translate}}</p>
+          <p *ngIf="winningUserId" class="cart_text">{{'Profile' | translate}}</p>
+        </div>
+      </div>
+    </div>
+  </ion-header>
+
+  <div class="center">
+    <img class="logo" src="../../../assets/images/logo.png" />
+  </div>
+
+  <div style="padding: 20px;">
+    <div class="mainNickname_div">
+      <img *ngIf="images[0].img ===''" class="user_img" src="../../../assets/images/image-8.png"
+        (click)="takePicture(0)" />
+      <img *ngIf="images[0].img !=''" class="user_img" [src]="images[0].img" />
+      <div>
+        <div class="nickname_div">
+          <ion-input class="nickname_text" *ngIf="!winningUserId" name="username"
+            [(ngModel)]="userDetail.username"></ion-input>
+          <p class="nickname_text" *ngIf="winningUserId">{{userDetail?.username}}</p>
+        </div>
+        <div class="nickname_div1">
+          <p class="nickname_text">{{userDetail?.rank_type}} {{'rank' | translate}}</p>
+          <flag [code]="userDetail?.country?.code" [size]="'lg'"></flag>
+          <!-- [effect]="'round'" -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="padding:15px;">
+    <ion-grid class="pad_0">
+      <ion-row>
+        <ion-col size="4" *ngFor="let item of images;let i = index">
+          <img class="watch_img" *ngIf="item?.img===''" src="../../../assets/images/image-8.png"
+            (click)="takePicture(i)" />
+          <div style="position: relative;" *ngIf="item?.img">
+            <img class="watch_img" [src]="item?.img" />
+            <ion-icon *ngIf="!winningUserId" class="close_icon" name="close-circle-outline"
+              (click)="close(item?.img, i)"></ion-icon>
+          </div>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </div>
+
+  <div style="padding:0px 20px 20px 20px;">
+    <!-- <div class="background_div">
+      <p class="rolex_text">I own more than one Rolex. I spend more then $10,000 a year on this app. So far, the clock
+        has been elected
+        twice</p>
+    </div> -->
+
+    <textarea class="message_text" rows="5" [readonly]="winningUserId" name="description" [(ngModel)]="description"
+      [placeholder]="'Message' | translate"></textarea>
+
+    <div class="center" *ngIf="!winningUserId">
+      <ion-button class="editProfile_btn" (click)="updateProfile()">{{'Edit your profile' | translate}}</ion-button>
+    </div>
+  </div>
+</ion-content>

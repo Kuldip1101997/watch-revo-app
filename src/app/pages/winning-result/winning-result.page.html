@@ -1,0 +1,65 @@
+<ion-content class="mainBackground">
+  <div style="padding:20px 20px 0px 20px;">
+
+    <app-carousel-card></app-carousel-card>
+
+    <div class="center">
+      <img class="logo" src="../../../assets/images/logo.png" />
+    </div>
+
+    <div class="button_div">
+      <!-- <ion-button class="viewTheWinners_btn">View the winners</ion-button> -->
+      <ion-button class="myWinnings_btn" [ngClass]="activeButton==='My Winnings'?'activeButton':'activeButton1'"
+        (click)="winningBtn('My Winnings')">{{'My Winnings' | translate}}</ion-button>
+      <ion-button class="winningResults_btn" [ngClass]="activeButton==='Winning Results'?'activeButton':'activeButton1'"
+        (click)="winningBtn('Winning Results')">{{'Winning Results' | translate}}</ion-button>
+    </div>
+
+    <div class="w_100" *ngIf="activeButton==='My Winnings'">
+      <p class="lotteryNo_text">{{activeButton}}</p>
+      <div class="watch_card" *ngFor="let item of lotteryWinnerList" (click)="winningPage(item)">
+        <p class="lotteryNo_text" style="margin-top: 0px;text-align: center;">{{item?.matchedPrizes?.slug}}</p>
+        <p class="youWinners_text">{{'You win' | translate}} {{item?.matchedPrizes?.prize?.prizeNumber}} {{'prize' |
+          translate}}</p>
+        <div class="center" *ngIf="item?.matchedPrizes?.prize?.type==='product'">
+          <img class="watch_img"
+            [src]="item?.matchedPrizes?.prize?.product_image || item?.matchedPrizes?.prize?.product?.image[0]" />
+        </div>
+
+        <div class="center flex_col" *ngIf="item?.matchedPrizes?.prize?.type==='point'">
+          <div class="rs_btn">
+            <!-- <ion-icon class="rs_image1"
+              name="ticket-outline"></ion-icon> -->
+            <ion-img style="width: 50px;object-fit: contain;"
+              [src]="'../../../assets/images/'+item?.matchedPrizes?.rank_type?.toLowerCase()+'_ticket.png'"></ion-img>
+            {{item?.matchedPrizes?.prize?.point}}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="w_100" *ngIf="activeButton==='Winning Results'">
+      <div class="w_100" *ngFor="let item of allWinners">
+        <p class="lotteryNo_text">{{item?.slug}}</p>
+        <!-- <p class="lotteryNo_text">{{item?._id}}</p> -->
+        <div class="watch_card">
+          <div class="mainWinningResults_div center">
+            <div class="winningResults_div" *ngFor="let prize of item?.data">
+              <img class="watch_img1"
+                [src]=" prize?.product_image || prize?.product?.image?.[0] || '../../../assets/images/image-2.png'" />
+              <p
+                [ngClass]="prize?.prizeNumber === '1st' ? 'first_text1' : prize?.prizeNumber === '2nd'? 'first_text':'first_text2'">
+                {{prize?.prizeNumber}}</p>
+              <img class="watch_img2"
+                [src]="prize?.ticketDetails?.user?.profile || '../../../assets/images/image-9.png'"
+                (click)="editProfilePage(prize?.ticketDetails?.user?._id)" />
+              <p class="nickname_text">{{prize?.ticketDetails?.user?.firstname}}</p>
+              <flag style="margin-top: 10px;" [code]="prize?.ticketDetails?.user?.country?.code" [size]="'lg'"></flag>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</ion-content>

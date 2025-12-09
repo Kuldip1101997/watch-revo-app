@@ -1,0 +1,336 @@
+.mainBackground {
+    --background: #1B5D3B;
+    height: 100%;
+    width: 100%;
+}
+
+.swiperSlide_img {
+    width: 100% !important;
+    margin-bottom: 20px;
+}
+
+.logo {
+    width: 133px;
+    height: 133px;
+    object-fit: contain;
+}
+
+.mainRs_div {
+    display: flex;
+    justify-content: end;
+    align-items: end;
+    margin-top: 10px;
+}
+
+.rs_div {
+    width: 206px;
+    height: 23px;
+    background: white;
+    border: 2px solid black;
+    position: relative;
+}
+
+.rs_text {
+    font-size: 16px;
+    font-weight: 400;
+    color: black;
+    margin: 0px;
+    text-align: center;
+}
+
+.rs_image {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+    position: absolute;
+    left: -10px;
+    top: -5px;
+}
+
+.addImg_div {
+    width: 30px;
+    height: 30px;
+    background: #F4BB00;
+    border-radius: 100%;
+    position: absolute;
+    right: -10px;
+    top: -5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.add_icon {
+    font-size: 25px;
+    color: white;
+}
+
+.lotteryNo_text {
+    font-size: 16px;
+    font-weight: 400;
+    color: white;
+    margin: 10px 0px 5px 0px;
+}
+
+.watch_card {
+    background: #093004;
+    width: 100%;
+    border-radius: 6px;
+    padding: 20px;
+}
+
+.watch_img {
+    width: 90px;
+    height: 90px;
+    object-fit: contain;
+    margin: 0px 0px 10px 0px;
+}
+
+.rs_btn {
+    // width: 130px;
+    // height: 20px;
+    // border-radius: 19px;
+    // border: 1px solid black;
+    // margin: 0px 0px 0px 0px;
+    // position: relative;
+
+    background: white;
+    min-width: 130px;
+    height: 20px;
+    border-radius: 19px;
+    border: 1px solid black;
+    margin: 0px 0px 0px 0px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 400;
+    color: black;
+    padding: 0px 10px;
+}
+
+.rs_image1 {
+    // font-size: 16px;
+    // color: black;
+    // position: absolute;
+    // top: 1px;
+    // left: 20px;
+
+    font-size: 14px;
+    font-weight: 400;
+    color: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.rs_image2 {
+    font-size: 16px;
+    color: black;
+    // width: 15px;
+    // height: 15px;
+    // object-fit: contain;
+    // position: absolute;
+    // top: 1px;
+    // left: 20px;
+}
+
+.rs_image3 {
+    font-size: 25px;
+    color: black;
+    position: absolute;
+    top: 3px;
+    left: 0px;
+}
+
+.progressBar_div {
+    width: 216px;
+    height: 20px;
+    background: white;
+    border-radius: 2px;
+    margin-top: 10px;
+}
+
+.progress_bar {
+    height: 20px;
+    background: #44A2E2;
+    border-radius: 2px;
+}
+
+.rs_text1 {
+    font-size: 14px;
+    font-weight: 400;
+    color: white;
+    margin: 5px 0px 0px 0px;
+    text-align: center;
+}
+
+.buyButton_div {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.buy_btn {
+    background: white;
+    width: 60px;
+    height: 36px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 400;
+    color: black;
+    margin: 0px;
+}
+
+.buy_btn1 {
+    background: #B3B3B3;
+    width: 80px;
+    height: 36px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 400;
+    color: black;
+    margin: 0px;
+}
+
+.buy_btn2 {
+    background: #C0AF0A;
+    width: 90px;
+    height: 36px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 400;
+    color: black;
+    margin: 0px;
+}
+
+.remove_div {
+    width: 42px;
+    height: 32px;
+    border-radius: 8px 0px 0px 8px;
+    background: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.remove_icon {
+    width: 16px;
+    height: 16px;
+    color: white;
+}
+
+.input_text {
+    max-width: 60px;
+    // width: 60px;
+    height: 32px;
+    background: #F3F3F3;
+    outline: none;
+    border: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 20px;
+    font-weight: 500;
+    color: black;
+    padding: 0px 5px;
+    text-align: center;
+}
+
+.add_div {
+    width: 42px;
+    height: 32px;
+    border-radius: 0px 8px 8px 0px;
+    background: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.close_icon {
+    position: absolute;
+    top: 0px;
+    right: 0px;
+    font-size: 25px;
+    color: black;
+}
+
+.watch_img1 {
+    width: 90px;
+    height: 90px;
+    object-fit: contain;
+    margin-bottom: 20px;
+}
+
+.purchaseComplete_text {
+    font-weight: 600;
+    font-size: 14px;
+    color: white;
+    margin: 0px;
+}
+
+.goodLuck_text {
+    font-weight: 600;
+    font-size: 20px;
+    color: white;
+    margin: 5px 0px 0px 0px;
+}
+
+.lotteryNo_text1 {
+    font-size: 16px;
+    font-weight: 400;
+    color: black;
+    margin: 10px 0px 5px 0px;
+}
+
+.ok_btn {
+    --background: white;
+    width: 60px;
+    height: 36px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 400;
+    color: black;
+    margin: 10px 0px 0px 0px;
+}
+
+.mainTicket_div {
+    width: 100%;
+    // background: #093004;
+    // height: 50px;
+    margin: 18px 0px 0px 0px;
+    display: flex;
+    justify-content: end;
+    align-items: center;
+    padding-bottom: 10px;
+    position: relative;
+}
+
+.ticket_div {
+    // background: #eeeeee;
+    width: 95%;
+    height: 30px;
+    border-radius: 15px;
+}
+
+.ticketIcon_div {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+
+.ticketNumber_text {
+    margin: 0px;
+    font-size: 16px;
+    font-weight: 400;
+    color: black;
+}
+
+ion-select {
+    border-bottom: 1px solid white;
+    color: white;
+}

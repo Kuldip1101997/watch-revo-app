@@ -1,0 +1,40 @@
+<ion-content class="mainBackground">
+  <div style="padding:20px 20px 5px 20px; position: relative;">
+    <ion-icon class="back" (click)="goBack()" name="chevron-back-outline"></ion-icon>
+
+    <div class="center">
+      <img class="logo" src="../../../assets/images/logo.png" />
+    </div>
+
+    <div class="favouriteProducts_dev">
+      <img class="favourite_img" src="../../../assets/images/image-5.png" />
+      <p class="favouriteProducts_text">{{'Purchased Gacha ticket' | translate}}</p>
+    </div>
+
+    <div class="center flex_col">
+      <div class="card" *ngFor="let item of requestLotteryData">
+        <p class="purchaseDate_text" style="color: #093004 !important;font-weight: 700;">{{item?.lottery?.slug}}</p>
+        <p class="purchaseDate_text1">{{'Purchase date' | translate}} :-
+          {{moment(item?.createdAt).format('DD-MM-YYYY')}}</p>
+        <p class="purchaseDate_text1" style="margin-top: 0%;">{{'Purchase quantity' | translate}}. :- {{item?.quantity}}
+        </p>
+
+        <ion-accordion-group class="w_100">
+          <ion-accordion value="first" style="background: white !important;">
+            <ion-item slot="header" color="light">
+              <ion-label>{{'Gacha No' | translate}}. :-</ion-label>
+            </ion-item>
+            <div *ngFor="let ticketnumbers of item?.ticketnumber" class="gachaNo_text2" slot="content">
+              {{ticketnumbers}}
+            </div>
+          </ion-accordion>
+        </ion-accordion-group>
+
+      </div>
+    </div>
+  </div>
+  <ion-infinite-scroll (ionInfinite)="onIonInfinite($event)">
+    <ion-infinite-scroll-content></ion-infinite-scroll-content>
+  </ion-infinite-scroll>
+
+</ion-content>

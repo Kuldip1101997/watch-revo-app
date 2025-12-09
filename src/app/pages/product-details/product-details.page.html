@@ -1,0 +1,57 @@
+<ion-header>
+  <ion-toolbar>
+    <div class="mainHeader">
+      <div class="left">
+        <ion-icon class="back_icon" (click)="goBack()" name="chevron-back-outline"></ion-icon>
+        <p class="cart_text">{{'Product Details' | translate}}</p>
+      </div>
+    </div>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="mainBackground">
+  <div class="carouselImg_div">
+    <swiper-container [modules]="swiperModules" [options]="options" pagination="true" autoplay="true"
+      centered-slides="true" autoplay-delay="2500" autoplay-disable-on-interaction="false" spacebetween="10">
+      <swiper-slide *ngFor="let item of productIdData?.image">
+        <div class="center">
+          <img class="swiperSlide_img" [src]="item" />
+        </div>
+      </swiper-slide>
+    </swiper-container>
+  </div>
+
+  <div class="productName_div">
+    <p class="productName_text">{{productIdData?.name}}</p>
+    <div (click)="toggleFavourite()">
+      <ion-icon *ngIf="!productIdData?.favouritelist?.includes(userDetail?._id)" class="heart_icon"
+        name="heart-outline"></ion-icon>
+      <ion-icon *ngIf="productIdData?.favouritelist?.includes(userDetail?._id)" class="heart_icon1"
+        name="heart"></ion-icon>
+    </div>
+  </div>
+
+  <div style="padding: 20px;">
+    <div class="buyNow_div">
+      <p class="pt_text">{{currency}} {{productIdData?.price}}</p>
+    </div>
+    <p class="productDescription_text">{{'Product Description' | translate}}</p>
+    <p class="loremIpsum_text">{{productIdData?.description}}</p>
+    <div class="center">
+      <button class="buyNow_btn1" (click)="cartPage()">{{'Buy' | translate}}</button>
+    </div>
+  </div>
+
+  <div class="reviews_div1" style=" border-bottom: 1px solid #9D9D9D; margin-bottom: 20px;">
+    <p class="reviews_text">{{'Reviews' | translate}}</p>
+
+    <div class="rating_div">
+      <div>
+        <star-rating [starType]="'svg'" [rating]="productIdData?.rating" name="rating" [readOnly]="true"></star-rating>
+        <!-- (ratingChange)="onRatingChange($event)" -->
+        <p class="ratedByUsers_text">{{'Rated' | translate}} {{productIdData?.rating}}/5.0 {{'by users' | translate}}
+        </p>
+      </div>
+    </div>
+  </div>
+</ion-content>

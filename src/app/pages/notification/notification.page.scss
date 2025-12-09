@@ -1,0 +1,56 @@
+.mainBackground {
+    background: #1B5D3B;
+    // height: 100%;
+    width: 100%;
+    padding: 20px;
+}
+
+ion-content {
+    --background: #1B5D3B;
+}
+
+.logo {
+    width: 133px;
+    height: 133px;
+    object-fit: contain;
+}
+
+.mainBackground1 {
+    background: white;
+    // height: 100%;
+    width: 100%;
+    padding: 20px;
+    min-height: 100%;
+}
+
+.notifications_text {
+    font-weight: 400;
+    font-size: 16px;
+    color: #070707;
+    margin: 0px 0px 20px 0px;
+    text-align: center;
+}
+
+.loremIpsum_text {
+    font-weight: 400;
+    font-size: 14px;
+    color: #070707;
+    margin: 0px;
+}
+
+.minAgo {
+    font-weight: 400;
+    font-size: 12px;
+    color: #5C5C5C;
+    margin: 5px 0px 0px 0px;
+}
+
+.forward_icon {
+    font-size: 20px;
+    color: black;
+}
+
+.ionGrid_div {
+    padding: 10px 0px 5px 0px;
+    border-bottom: 1px solid #BEBEBE;
+}

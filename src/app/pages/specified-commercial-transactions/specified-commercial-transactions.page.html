@@ -1,0 +1,16 @@
+<ion-header>
+  <div class="mainHeader">
+    <div class="left">
+      <ion-icon class="back_icon" (click)="goBack()" name="chevron-back-outline"></ion-icon>
+      <p class="cart_text">{{'Specified Commercial Transactions' | translate}}</p>
+    </div>
+  </div>
+</ion-header>
+
+<ion-content class="mainBackground">
+  <div style="padding: 20px;">
+    <div class="card">
+      <div style="color: black;" [innerHTML]="specifiedCommercialTransactionsContent"></div>
+    </div>
+  </div>
+</ion-content>

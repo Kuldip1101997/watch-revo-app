@@ -1,0 +1,124 @@
+.mainBackground {
+    --background: #1B5D3B;
+    height: 100%;
+    width: 100%;
+}
+
+.logo {
+    width: 82px;
+    height: 82px;
+    object-fit: contain;
+}
+
+.favouriteProducts_dev {
+    width: 227px;
+    height: 29px;
+    border-radius: 3px;
+    background: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin: 20px 0px 20px 0px;
+}
+
+.favourite_img {
+    width: 17px;
+    height: 17px;
+    object-fit: contain;
+}
+
+.favouriteProducts_text {
+    font-weight: 400;
+    font-size: 16px;
+    color: #212121;
+    margin: 0px;
+}
+
+.card {
+    background: white;
+    // width: 244px;
+    width: 100%;
+    border-radius: 4px;
+    padding: 20px 20px 10px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    margin-bottom: 15px;
+}
+
+.purchaseDate_text {
+    font-weight: 400;
+    font-size: 16px;
+    color: #212121;
+    margin: 0px;
+}
+
+.purchaseDate_text1 {
+    font-weight: 400;
+    font-size: 16px;
+    color: #212121;
+    margin: 0px;
+    margin: 10px 0px;
+}
+
+.gachaNo_text {
+    font-weight: 400;
+    font-size: 16px;
+    color: #212121;
+    // margin: 10px 0px;
+    margin: 0px;
+    // width: 200px;
+
+    // overflow: hidden;
+    // text-overflow: ellipsis;
+    // display: -webkit-box;
+    // -webkit-line-clamp: 2;
+
+    // white-space: nowrap;
+    // overflow: hidden;
+    // text-overflow: ellipsis;
+}
+
+.gachaNo_text3 {
+    font-weight: 400;
+    font-size: 16px;
+    color: #212121;
+    // margin: 10px 0px;
+    margin: 0px;
+    // width: 200px;
+
+    // overflow: hidden;
+    // text-overflow: ellipsis;
+    // display: -webkit-box;
+    // -webkit-line-clamp: 2;
+
+    // white-space: nowrap;
+    // overflow: hidden;
+    // text-overflow: ellipsis;
+}
+
+.gachaNo_text1 {
+    font-weight: 700;
+    // font-size: 16px;
+    color: #6EB2C6;
+    // margin: 0px;
+    display: flex;
+}
+
+.gachaNo_text2 {
+    font-weight: 700;
+    font-size: 16px;
+    color: #6EB2C6;
+    margin: 10px 0px;
+    // display: flex;
+}
+
+.back {
+    color: white;
+    font-size: 30px;
+    position: absolute;
+    top: 15px;
+    left: 10px;
+}

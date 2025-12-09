@@ -1,0 +1,68 @@
+.mainBackground {
+    --background: white;
+    height: 100%;
+    width: 100%;
+}
+
+.videoBackground {
+    background: url('../../../assets/video/Animation-video.gif') no-repeat;
+    object-fit: contain;
+    height: 300px;
+    width: 300px;
+}
+
+.card {
+    // background: url('../../../assets/images/ticket.png') no-repeat;
+    // height: 50%;
+    width: 100%;
+    padding: 20px;
+    // background-size: cover;
+    background-size: 100% 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    background: transparent;
+    box-shadow: none !important;
+}
+
+.ticketImg {
+    width: 90%;
+    // height: 100%;
+    // position: absolute;
+    // height: 200px;
+}
+
+.fristTicket {
+    font-size: 30px;
+    font-weight: 700;
+    color: black;
+    margin: 0px 0px 0px 0px;
+    // position: absolute;
+    // top: 50px;
+    // left: 80px;
+}
+
+.prizeTicket {
+    font-size: 20px;
+    font-weight: 700;
+    color: black;
+    margin: 0px 0px 0px 0px;
+    // position: absolute;
+}
+
+.prizeamount {
+    font-size: 30px;
+    font-weight: 700;
+    color: black;
+    margin: 0px 0px 0px 0px;
+}
+
+.watch_img {
+    width: 200px;
+    height: 200px;
+    object-fit: contain;
+    margin: 10px 0px;
+    // position: absolute;
+    // top: 10px;
+}

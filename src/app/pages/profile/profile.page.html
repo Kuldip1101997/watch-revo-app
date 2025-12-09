@@ -1,0 +1,109 @@
+<ion-content class="mainBackground">
+  <ion-header>
+    <div class="mainHeader_div">
+      <div class="mainHeader">
+        <div class="left">
+          <ion-icon class="back_icon" name="chevron-back-outline" (click)="goBack()"></ion-icon>
+          <p class="cart_text">Profile</p>
+        </div>
+        <ion-icon *ngIf="!isEdit" (click)="isEdit= true" class="editIcon1" name="create"></ion-icon>
+      </div>
+    </div>
+  </ion-header>
+  <div style="padding: 20px;">
+    <div class="center flex_col" style="position: relative;">
+      <img class="profile_img" [src]="imagesSource" />
+      <div class="editIcon_div" *ngIf="isEdit" (click)="takePicture()">
+        <ion-icon class="editIcon" name="create"></ion-icon>
+      </div>
+      <p class="itunuoluwaAbidoye_text">{{profileData?.username}}</p>
+      <p class="itunuoluwaEmail_text">{{profileData?.email}}</p>
+      <p class="rankType_text">{{profileData?.rank_type}}</p>
+    </div>
+
+    <form class="background_div" #profileForm="ngForm">
+      <div class="name_div">
+        <div class="w_100">
+          <p class="surname_text">Name</p>
+          <ion-input [readonly]="!isEdit" class="fullName_input" type="text" name="name" [(ngModel)]="profileModel.name"
+            #name="ngModel" required></ion-input>
+          <p class="validField" *ngIf="submitted && name?.errors?.['required']">Name is required.</p>
+        </div>
+
+        <div class="w_100">
+          <p class="surname_text">Surname</p>
+          <ion-input [readonly]="!isEdit" class="fullName_input" type="text" name="surname"
+            [(ngModel)]="profileModel.surname" #surname="ngModel" required></ion-input>
+          <p class="validField" *ngIf="submitted && surname?.errors?.['required']">Surname is required.</p>
+        </div>
+      </div>
+
+      <div class="name_div">
+        <div class="w_100">
+          <p class="surname_text">Last name</p>
+          <ion-input [readonly]="!isEdit" class="fullName_input" type="text" name="lastname"
+            [(ngModel)]="profileModel.lastname" #lastname="ngModel" required></ion-input>
+          <p class="validField" *ngIf="submitted && lastname?.errors?.['required']">Last name is required.</p>
+        </div>
+        <div class="w_100">
+          <p class="surname_text">First name</p>
+          <ion-input [readonly]="!isEdit" class="fullName_input" type="text" name="firstname"
+            [(ngModel)]="profileModel.firstname" #firstname="ngModel" required></ion-input>
+          <p class="validField" *ngIf="submitted && firstname?.errors?.['required']">First name is required.</p>
+        </div>
+      </div>
+
+      <div class="name_div">
+        <div class="w_100">
+          <p class="surname_text">Postal code</p>
+          <ion-input [readonly]="!isEdit" class="fullName_input" type="text" name="postalcode"
+            [(ngModel)]="profileModel.postalcode" #postalcode="ngModel" required></ion-input>
+          <p class="validField" *ngIf="submitted && postalcode?.errors?.['required']">Postal code is required.</p>
+        </div>
+        <div class="w_100">
+          <p class="surname_text">Prefectures</p>
+          <ion-input [readonly]="!isEdit" class="fullName_input" type="text" name="prefectures"
+            [(ngModel)]="profileModel.prefectures" #prefectures="ngModel" required></ion-input>
+          <p class="validField" *ngIf="submitted && prefectures?.errors?.['required']">Prefectures is required.</p>
+        </div>
+      </div>
+
+      <div class="w_100">
+        <p class="surname_text">City/town/village Street name/number</p>
+        <ion-input [readonly]="!isEdit" class="fullName_input" type="text" name="city" [(ngModel)]="profileModel.city"
+          #city="ngModel" required></ion-input>
+        <p class="validField" *ngIf="submitted && city?.errors?.['required']">City/town/village Street
+          name/number is required.</p>
+      </div>
+
+      <div class="w_100" style="margin: 15px 0px;">
+        <p class="surname_text">Building name and room number</p>
+        <ion-input [readonly]="!isEdit" class="fullName_input" type="text" name="buildingname"
+          [(ngModel)]="profileModel.buildingname" #buildingname="ngModel"></ion-input>
+      </div>
+
+      <div class="w_100">
+        <p class="surname_text">Phone Number</p>
+        <ion-input [readonly]="!isEdit" class="fullName_input" inputmode="numeric" type="text" maxlength="10"
+          minlength="10" name="phone" [(ngModel)]="profileModel.phone" #phone="ngModel" required></ion-input>
+        <p class="validField" *ngIf="submitted && phone?.errors?.['required']">Phone Number is required.</p>
+        <p class="validField" *ngIf="submitted && phone?.errors?.['minlength']">Invalid mobile number</p>
+      </div>
+
+      <div class="w_100" style="margin-top: 15px;">
+        <p class="surname_text">country</p>
+        <div class="ionSelect">
+          <div class="w_100 right">
+            <ngx-select-dropdown class="w_100 conutrys" style="background-color: transparent; font-size: 16px;"
+              [config]="config" name="country" (change)="selectionChanged($event)" [(ngModel)]="profileModel.country"
+              [options]="allContryCode"></ngx-select-dropdown>
+          </div>
+        </div>
+      </div>
+
+      <div class="center">
+        <ion-button class="continue_btn" *ngIf="isEdit" (click)="updateProfile(profileForm)">Update Profile</ion-button>
+      </div>
+    </form>
+  </div>
+</ion-content>

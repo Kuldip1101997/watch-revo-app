@@ -1,0 +1,20 @@
+<ion-content class="mainBackground">
+  <div style="padding:20px; position: relative;">
+    <ion-icon class="back" (click)="goBack()" name="chevron-back-outline"></ion-icon>
+
+    <div class="center">
+      <img class="logo" src="../../../assets/images/logo.png" />
+    </div>
+
+    <div class="background_div">
+      <div class="telephoneNumber_div">
+        <p class="name_text">New email address</p>
+        <ion-input class="name_input" type="email" name="email" [(ngModel)]="email"></ion-input>
+      </div>
+      <div class="center">
+        <ion-button class="confirm_btn" (click)="changeEmail()">Change</ion-button>
+      </div>
+    </div>
+
+  </div>
+</ion-content>

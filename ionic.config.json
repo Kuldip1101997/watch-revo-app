@@ -1,0 +1,7 @@
+{
+  "name": "watch-revo-app",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}

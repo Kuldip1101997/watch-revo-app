@@ -1,0 +1,77 @@
+<ion-content class="mainBackground">
+  <div style="padding: 20px;">
+    <!-- class="h_100" -->
+    <div class="main_div">
+      <div class="welcome_div">
+        <p class="welcome_text">{{'Welcome' | translate}}</p>
+        <p class="signUpDetails_text">{{'Please enter your sign up details' | translate}}.</p>
+      </div>
+
+      <div class="center">
+        <img class="bag_img" src="../../../assets/images/logo.png" />
+      </div>
+
+      <form class="w_100" #signUpForm="ngForm">
+        <ion-input class="fullName_text" type="text" [placeholder]="'Enter Name' | translate" name="fullName"
+          [(ngModel)]="signUpModel.fullName" #fullName="ngModel" required></ion-input>
+        <p class="validField" *ngIf="submitted && fullName?.errors?.['required']">{{'Name is required' | translate}}.
+        </p>
+
+        <ion-input class="email_text" type="email" [placeholder]="'Enter Email' | translate" name="email"
+          pattern="^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$" [(ngModel)]="signUpModel.email" #email="ngModel"
+          required></ion-input>
+        <p class="validField" *ngIf="submitted && email?.errors?.['required']">{{'Email is required' | translate}}.</p>
+
+        <p class="validField" *ngIf="submitted && email?.errors?.['pattern']">{{'Invalid your email' | translate}}</p>
+        <!-- maxlength="10" minlength="10" -->
+        <ion-input class="email_text" inputmode="numeric" type="text" [placeholder]="'Enter Mobile Number' | translate"
+          name="phoneNumber" [(ngModel)]="signUpModel.phoneNumber" #phoneNumber="ngModel"></ion-input>
+        <p class="validField" *ngIf="submitted && phoneNumber?.errors?.['required']">{{'Mobile Number is required' |
+          translate}}.</p>
+
+        <!-- <p class="validField" *ngIf="submitted && phoneNumber?.errors?.['minlength']">{{'Invalid mobile number' |
+          translate}}</p> -->
+
+        <div class="ionSelect">
+          <div class="w_100 right">
+            <ngx-select-dropdown class="w_100 conutry"
+              style="background-color: transparent; font-size: 16px; color: white;" [config]="config" name="country"
+              (change)="selectionChanged($event)" [(ngModel)]="signUpModel.country"
+              [options]="allContryCode"></ngx-select-dropdown>
+          </div>
+        </div>
+        <div class="email_text center">
+
+          <ion-input class="password_input" minlength="8" maxlength="12" [type]="paswordType"
+            [placeholder]="'Password' | translate" name="password" [(ngModel)]="signUpModel.password"
+            #password="ngModel" required></ion-input>
+          <ion-icon *ngIf="paswordType==='text'" class="eye_icon" name="eye-outline"
+            (click)="paswordType='password'"></ion-icon>
+          <ion-icon *ngIf="paswordType==='password'" class="eye_icon" name="eye-off-outline"
+            (click)="paswordType='text'"></ion-icon>
+        </div>
+
+        <p class="validField" *ngIf="submitted && password?.errors?.['required']">{{'Password is required' |
+          translate}}.</p>
+
+        <p class="validField" *ngIf="submitted && password?.errors?.['minlength']">{{'Minimum 8 characters allowed' |
+          translate}}.</p>
+
+        <div *ngIf="otpShow">
+          <ion-input class="password" type="text" [placeholder]="'OTP' | translate" name="otp"
+            [(ngModel)]="signUpModel.otp" #otp="ngModel" [required]="otpShow"></ion-input>
+          <p class="validField" *ngIf="submitted && otp?.errors?.['required']">{{'OTP is required' | translate}}.</p>
+        </div>
+
+        <p class="signUp_text">{{'By clicking Sign up, you agree with our' | translate}} <span class="f_700"
+            (click)="termsAndConditionsPage()">{{'Terms and Conditions' | translate}} </span>{{'and' | translate}} <span
+            class="f_700" (click)="privacyPolicyPage()">{{'Privacy Policy' | translate}}</span></p>
+
+        <ion-button class="signIn_btn" (click)="validationForm(signUpForm)">{{'Sign up' | translate}}</ion-button>
+
+        <p class="account_text">{{'Already have any account' | translate}}? <span class="f_700"
+            (click)="signInPage()">{{'Signin' | translate}}</span></p>
+      </form>
+    </div>
+  </div>
+</ion-content>

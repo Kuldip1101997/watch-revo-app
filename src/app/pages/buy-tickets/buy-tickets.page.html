@@ -1,0 +1,62 @@
+<ion-header>
+  <div class="mainHeader_div">
+    <div class="mainHeader">
+      <div class="left">
+        <ion-icon class="back_icon" name="chevron-back-outline" (click)="goBack()"></ion-icon>
+        <p class="cart_text">{{'Buy Tickets' | translate}}</p>
+      </div>
+    </div>
+  </div>
+</ion-header>
+
+<ion-content class="mainBackground">
+  <div style="padding:0px 15px 0px 15px;">
+    <ion-grid class="pad_0" *ngFor="let item of ticketsList" style="margin-bottom: 20px;">
+      <ion-row>
+        <ion-col size="6" class="center pad_0">
+          <ion-img class="w_100" [src]="item?.img" style="object-fit: contain;"></ion-img>
+        </ion-col>
+
+        <ion-col size="6" class="price_div flex_col center">
+          <p class="price_text">{{currency}}{{item?.price}}</p>
+
+          <div class="right ">
+            <div class="remove_div" (click)="removeItem(item)">
+              <ion-icon class="remove_icon" name="remove-outline"></ion-icon>
+            </div>
+            <!-- <p class="input_text mar_0">{{item?.qty}}</p> -->
+            <input class="input_text mar_0" type="number" min="1" name="qty" [(ngModel)]="item.qty"
+              (ngModelChange)="addQtyTotal(item)" />
+
+            <div class="add_div" (click)="addItem(item)">
+              <ion-icon class="remove_icon" name="add-outline"></ion-icon>
+            </div>
+          </div>
+          <div class="w_100" style="padding: 0px 10px;">
+            <ion-button class="price_btn">{{currency}}{{item?.total}}</ion-button>
+          </div>
+        </ion-col>
+
+        <!-- <ion-col size="4" class="pad_0 right" style="align-self: flex-end;">
+          <ion-button class="price_btn">{{currency}}{{item?.total}}</ion-button>
+        </ion-col> -->
+      </ion-row>
+    </ion-grid>
+
+    <ion-grid class="pad_0" style="margin-bottom: 20px;">
+      <ion-row>
+        <ion-col size="4"></ion-col>
+        <ion-col size="4" class="center">
+          <button class="buy_btn" (click)="updateWallet()">{{'Buy' | translate}}</button>
+        </ion-col>
+        <ion-col size="4">
+          <ion-button class="price_btn1">{{currency}}{{mainTotal}}</ion-button>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </div>
+
+  <ion-alert isOpen={{successpopup}} class="custom-alert"
+    [header]="'Congratulations, you bought the tickets successfully' | translate" (didDismiss)="successpopup=false"
+    [buttons]="alertButtons" mode="ios"></ion-alert>
+</ion-content>

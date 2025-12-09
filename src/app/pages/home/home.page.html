@@ -1,0 +1,31 @@
+<ion-content class="mainBackground">
+  <div style="padding:15px;">
+
+    <app-carousel-card></app-carousel-card>
+
+    <div class="center">
+      <img class="logo" src="../../../assets/images/logo.png" />
+    </div>
+
+    <p class="available_text">{{'Available from platinam Rank' | translate}}</p>
+
+    <ion-searchbar class="searchbar_text" [placeholder]="'search'| translate" name="search" [(ngModel)]="serchData"
+      (ngModelChange)="productSearch($event)"></ion-searchbar>
+
+    <div class="daytona_div">
+      <p class="daytona_text" *ngFor="let item of categoriesList"
+        [ngClass]="selectedCategories===item?.name?'selectedCategoriesName':''" (click)="selectCategories(item)">
+        {{item?.name}}</p>
+    </div>
+
+    <p class="daytona_text1">{{selectedCategories}}</p>
+    <ion-grid class="pad_0">
+      <ion-row>
+        <ion-col size="6" *ngFor="let item of productData">
+          <app-product-card [item]="item"></app-product-card>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+
+  </div>
+</ion-content>

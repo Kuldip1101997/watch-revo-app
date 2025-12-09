@@ -1,0 +1,44 @@
+.mainBackground {
+    --background: #1B5D3B;
+    height: 100%;
+    width: 100%;
+}
+
+.logo {
+    width: 82px;
+    height: 82px;
+    object-fit: contain;
+}
+
+.favouriteProducts_dev {
+    width: 191px;
+    height: 29px;
+    border-radius: 3px;
+    background: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin: 20px 0px 20px 5px;
+}
+
+.favourite_img {
+    width: 17px;
+    height: 17px;
+    object-fit: contain;
+}
+
+.favouriteProducts_text {
+    font-weight: 400;
+    font-size: 16px;
+    color: #212121;
+    margin: 0px;
+}
+
+.back {
+    color: white;
+    font-size: 30px;
+    position: absolute;
+    top: 15px;
+    left: 10px;
+}

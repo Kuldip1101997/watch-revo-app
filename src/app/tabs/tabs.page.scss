@@ -1,0 +1,36 @@
+ion-tab-bar {
+    --background: white;
+    // border-radius: 20px 20px 0px 0px;
+    height: 83px;
+}
+
+.tabsSelected {
+    // background: #1553F2;
+    // height: 35px;
+    // width: 35px;
+    // border-radius: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.icon {
+    font-size: 20px;
+}
+
+.tabsSelected_name {
+    font-size: 10px;
+    font-weight: 600;
+    text-align: center;
+    color: black;
+    margin: 10px 0px 0px 0px;
+}
+
+.tabsSelected_name1 {
+    font-size: 10px;
+    font-weight: 600;
+    text-align: center;
+    color: #1B5D3B;
+    margin: 10px 0px 0px 0px;
+}

@@ -1,0 +1,54 @@
+<ion-header>
+  <ion-toolbar>
+    <div class="mainHeader_div">
+      <div class="mainHeader">
+        <div class="left">
+          <ion-icon class="back_icon" name="chevron-back-outline" (click)="goBack()"></ion-icon>
+          <p class="cart_text">{{'Orders Details' | translate}}</p>
+        </div>
+      </div>
+    </div>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="mainBackground">
+  <div style="padding: 20px;">
+
+    <div class="w_100" *ngIf="productIdData && productIdData?.image?.length>0">
+      <swiper-container [modules]="swiperModules" [options]="options" pagination="true" autoplay="true"
+        centered-slides="true" autoplay-delay="2500" autoplay-disable-on-interaction="false" spacebetween="10">
+        <swiper-slide *ngFor="let item of productIdData?.image">
+          <div class="w_100 center">
+            <img class="w_100" style="height: 200px; object-fit: contain;" [src]="item" />
+          </div>
+        </swiper-slide>
+      </swiper-container>
+    </div>
+
+    <div class="mainOffDiv">
+      <p class="cement_text">{{productIdData?.product?.name}}</p>
+      <p class="off_text">{{currency}}{{productIdData?.price}}</p>
+      <p class="off_text">{{productIdData?.qty}}</p>
+    </div>
+
+    <div style="height: 4px; background: #00000010;"></div>
+
+    <div class="mainProductInformationDiv">
+      <div class="productInformationDiv">
+        <p class="productInformation_text">{{'Shipping Address' | translate}}</p>
+      </div>
+      <p class="countryOfOrigin_text">{{'First Name' | translate}}</p>
+      <p class="india_text">{{mainProductIdData?.shiping_address?.firstName}}</p>
+      <p class="countryOfOrigin_text">{{'Last Name' | translate}}</p>
+      <p class="india_text">{{mainProductIdData?.shiping_address?.lastName}}</p>
+      <p class="countryOfOrigin_text">{{'Pin Code' | translate}}</p>
+      <p class="india_text">{{mainProductIdData?.shiping_address?.pinCode}}</p>
+      <p class="countryOfOrigin_text">{{'Address' | translate}}</p>
+      <p class="india_text">{{mainProductIdData?.shiping_address?.address}}</p>
+      <p class="countryOfOrigin_text">{{'Phone Number' | translate}}</p>
+      <p class="india_text">{{mainProductIdData?.shiping_address?.phoneNumber}}</p>
+      <p class="countryOfOrigin_text">{{'Description' | translate}}</p>
+      <p class="india_text">{{mainProductIdData?.shiping_address?.description}}</p>
+    </div>
+  </div>
+</ion-content>

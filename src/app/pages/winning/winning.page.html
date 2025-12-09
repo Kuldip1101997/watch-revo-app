@@ -1,0 +1,46 @@
+<ion-content class="mainBackground">
+  <div class=" w_100" style="position: relative; height: 40%;" (click)="play()">
+    <img class="w_100" style="position: absolute;" src="../../../assets/images/you-win-successful.png" />
+    <img class="w_100" style="position: absolute;" src="../../../assets/video/Animation-video.gif" />
+  </div>
+
+  <!-- <div class="center" style="position: absolute;" *ngIf="lotteryWinnerList?.matchedPrizes?.prize?.type==='point'">
+    <ion-card class="card">
+      <img class="w_100" style="position: absolute;" src="../../../assets/video/Animation-video.gif" />
+      <div class="center" style="position: relative; flex-direction: column;">
+        <img class="ticketImg" src="../../../assets/images/ticket.png" />
+        <p class="fristTicket">
+          {{lotteryWinnerList?.matchedPrizes?.prize?.prizeNumber}}</p>
+        <p class="prizeTicket">Prize</p>
+      </div>
+    </ion-card>
+  </div> -->
+
+  <div class="center w_100" style="position: absolute; flex-direction: column;">
+    <p class="fristTicket">
+      {{lotteryWinnerList?.matchedPrizes?.prize?.prizeNumber}}</p>
+
+    <p class="prizeTicket">{{'Prize' | translate}}</p>
+
+    <ion-card class="card">
+      <img class="w_100" style="position: absolute;" src="../../../assets/video/Animation-video.gif" />
+      <div class="center" style="position: relative; flex-direction: column;min-height: 100px;">
+        <!-- <img class="ticketImg" src="../../../assets/images/ticket.png" /> -->
+        <p class="prizeamount" style="color: #093004;">{{'Congratulations' | translate}} !</p>
+        <img class="watch_img" *ngIf="lotteryWinnerList?.matchedPrizes?.prize?.type==='product'"
+          [src]="lotteryWinnerList?.matchedPrizes?.prize?.product_image || lotteryWinnerList?.matchedPrizes?.prize?.product?.image[0]" />
+        <p class="prizeamount" *ngIf="lotteryWinnerList?.matchedPrizes?.prize?.type==='point'"
+          style="margin-top: 20px;">
+          <ion-icon class="rs_image2" name="ticket-outline"></ion-icon>
+          {{lotteryWinnerList?.matchedPrizes?.prize?.point}}
+        </p>
+
+      </div>
+    </ion-card>
+
+  </div>
+
+  <div class=" w_100" style="position: relative; height:40%;">
+    <img class="w_100" style="position: absolute;" src="../../../assets/video/Animation-video.gif" />
+  </div>
+</ion-content>

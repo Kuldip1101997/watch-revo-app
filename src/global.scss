@@ -1,0 +1,351 @@
+/*
+ * App Global CSS
+ * ----------------------------------------------------------------------------
+ * Put style rules here that you want to apply globally. These styles are for
+ * the entire app and not just one component. Additionally, this file can be
+ * used as an entry point to import other CSS/Sass files to be included in the
+ * output CSS.
+ * For more information on global stylesheets, visit the documentation:
+ * https://ionicframework.com/docs/layout/global-stylesheets
+ */
+
+/* Core CSS required for Ionic components to work properly */
+
+@import "@ionic/angular/css/core.css";
+
+/* Basic CSS for apps built with Ionic */
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+
+/* Optional CSS utils that can be commented out */
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+
+/**
+ * Ionic Dark Mode
+ * -----------------------------------------------------
+ * For more info, please see:
+ * https://ionicframework.com/docs/theming/dark-mode
+ */
+
+/* @import "@ionic/angular/css/palettes/dark.always.css"; */
+/* @import "@ionic/angular/css/palettes/dark.class.css"; */
+@import "@ionic/angular/css/palettes/dark.system.css";
+
+@import 'css-star-rating/scss/star-rating';
+
+// @import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+// body {
+//     font-family: "Roboto", serif !important;
+// }
+
+:root {
+    --ion-safe-area-top: 0px;
+    --ion-safe-area-bottom: 0px;
+}
+
+body {
+    background: #1B5D3B !important;
+}
+
+.center {
+    justify-content: center;
+    align-items: center;
+    display: flex;
+}
+
+.right {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.end {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+}
+
+.left {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+.h_100 {
+    height: 100% !important;
+}
+
+.w_100 {
+    width: 100% !important;
+}
+
+.pad_0 {
+    padding: 0px !important;
+}
+
+.mar_0 {
+    margin: 0px !important;
+}
+
+.d_flex {
+    display: flex !important;
+}
+
+.absolute {
+    position: absolute;
+}
+
+.flex_col {
+    flex-direction: column;
+}
+
+.f_300 {
+    font-weight: 300;
+}
+
+.f_400 {
+    font-weight: 400;
+}
+
+.f_500 {
+    font-weight: 500;
+}
+
+.f_600 {
+    font-weight: 600;
+}
+
+.f_700 {
+    font-weight: 700;
+}
+
+.f_800 {
+    font-weight: 800;
+}
+
+.f_900 {
+    font-weight: 900;
+}
+
+.f_bold {
+    font-weight: bold;
+}
+
+.fs_10 {
+    font-size: 10px !important;
+}
+
+.fs_12 {
+    font-size: 12px !important;
+}
+
+.fs_14 {
+    font-size: 14px !important;
+}
+
+.fs_16 {
+    font-size: 16px !important;
+}
+
+.fs_18 {
+    font-size: 18px !important;
+}
+
+.fs_20 {
+    font-size: 20px !important;
+}
+
+.validField {
+    font-size: 16px;
+    color: red;
+    margin: 0%;
+    margin-top: 5px !important;
+}
+
+
+// .calendar {
+//     --height: 540px;
+//     // --border-radius: 16px;
+//     --background: transparent;
+//     --width: 320px;
+
+//     &::part(content) {
+//         --background: transparent !important;
+//         box-shadow: none !important;
+
+//     }
+// }
+
+// .calendar1 {
+//     --height: 354px;
+//     // --border-radius: 16px;
+//     --background: transparent;
+//     --width: 320px;
+
+//     &::part(content) {
+//         --background: transparent !important;
+//         box-shadow: none !important;
+
+//     }
+// }
+
+.calendar {
+    --border-radius: 16px;
+    --background: transparent;
+
+    ion-content {
+        &::part(background) {
+            --background: transparent !important;
+            box-shadow: none !important;
+        }
+    }
+}
+
+.mainIonContent_div {
+    background: white;
+    padding: 10px 20px 20px 20px;
+    border-radius: 16px;
+    width: 100%;
+    max-height: 600px;
+    overflow: auto;
+}
+
+
+// ion-toolbar {
+//     background: #1B5D3B !important;
+//     // padding-top: var(--safe-area-inset-top) !important;
+// }
+
+ion-header {
+    padding-top: var(--safe-area-inset-top) !important;
+}
+
+ion-content {
+    --padding-top: var(--safe-area-inset-top) !important;
+
+    &::part(background) {
+        // --background: transparent !important;
+        // box-shadow: none !important;
+        --padding-top: var(--safe-area-inset-top) !important;
+    }
+}
+
+// .ngx-dropdown-container[_ngcontent-ng-c3547108007] .ngx-dropdown-button[_ngcontent-ng-c3547108007] {
+//     width: 100%;
+//     min-height: 50px !important;
+//     padding: 0px 10px 0px 20px !important;
+//     background-color: #fff !important;
+// }
+
+.ngx-dropdown-container[_ngcontent-ng-c3547108007] .ngx-dropdown-button[_ngcontent-ng-c3547108007] {
+    display: inline-block;
+    margin-bottom: 0;
+    font-weight: 400;
+    line-height: 1.42857143;
+    vertical-align: middle;
+    touch-action: manipulation;
+    cursor: pointer;
+    -webkit-user-select: none;
+    user-select: none;
+    border: none !important;
+    border-radius: 5px !important;
+    color: #333;
+    background-color: #fff;
+    white-space: nowrap;
+    overflow-x: hidden;
+    text-overflow: ellipsis;
+    text-align: left;
+    font-size: 16px !important;
+}
+
+.ion-color-light {
+    --ion-color-base: #093004 !important;
+    --ion-color-base-rgb: var(--ion-color-light-rgb, 244, 245, 248) !important;
+    --ion-color-contrast: white !important;
+    --ion-color-contrast-rgb: var(--ion-color-light-contrast-rgb, 0, 0, 0) !important;
+    --ion-color-shade: var(--ion-color-light-shade, #d7d8da) !important;
+    --ion-color-tint: var(--ion-color-light-tint, #f5f6f9) !important;
+
+
+    // --ion-color-base: var(--ion-color-light, #f4f5f8) !important;
+    // --ion-color-base-rgb: var(--ion-color-light-rgb, 244, 245, 248) !important;
+    // --ion-color-contrast: var(--ion-color-light-contrast, #000) !important;
+    // --ion-color-contrast-rgb: var(--ion-color-light-contrast-rgb, 0, 0, 0) !important;
+    // --ion-color-shade: var(--ion-color-light-shade, #d7d8da) !important;
+    // --ion-color-tint: var(--ion-color-light-tint, #f5f6f9) !important;
+}
+
+.sc-ion-alert-ios-h {
+    --background: white !important;
+    --max-width: clamp(270px, 16.875rem, 324px);
+    --backdrop-opacity: var(--ion-backdrop-opacity, 0.3);
+    font-size: max(14px, 0.875rem);
+}
+
+.alert-button.sc-ion-alert-ios {
+    // -webkit-padding-start: 8px;
+    // padding-inline-start: 8px;
+    // -webkit-padding-end: 8px;
+    // padding-inline-end: 8px;
+    // margin-left: 0;
+    // margin-right: 0;
+    // margin-top: 0;
+    // margin-bottom: 0;
+    // border-radius: 0;
+    // -ms-flex: 1 1 auto;
+    // flex: 1 1 auto;
+    // min-width: 50%;
+    // height: max(44px, 2.75rem);
+    border-top: 1px solid black !important;
+    border-right: 1px solid black !important;
+    // border-left: 1px solid black !important;
+    // background-color: transparent;
+    color: black;
+    // font-size: max(17px, 1.0625rem);
+    // overflow: hidden;
+}
+
+.alert-title.sc-ion-alert-ios {
+    margin-top: 8px;
+    color: black !important;
+    font-size: max(17px, 1.0625rem);
+    font-weight: 600;
+}
+
+.alert-button.sc-ion-alert-ios:last-child {
+    border-right: 0 !important;
+    font-weight: bold;
+}
+
+.ngx-dropdown-container[_ngcontent-ng-c3547108007] .ngx-dropdown-button[_ngcontent-ng-c3547108007] {
+    width: 100%;
+    min-height: 30px;
+    padding: 5px 10px;
+    background-color: transparent !important;
+    color: #665E6C !important;
+    // color: #c1b9c7 !important;
+}
+
+.conutry .ngx-dropdown-container[_ngcontent-ng-c3547108007] .ngx-dropdown-button[_ngcontent-ng-c3547108007] {
+    width: 100%;
+    min-height: 30px;
+    padding: 5px 10px;
+    background-color: transparent !important;
+    color: white !important;
+    // color: #c1b9c7 !important;
+}
+
+.conutrys .ngx-dropdown-container[_ngcontent-ng-c3547108007] .ngx-dropdown-button[_ngcontent-ng-c3547108007] {
+    width: 100%;
+    min-height: 30px;
+    padding: 5px 10px;
+    background-color: transparent !important;
+    color: black !important;
+}

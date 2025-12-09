@@ -1,0 +1,66 @@
+<ion-content class="mainBackground">
+  <div style="padding:20px;">
+
+    <swiper-container [modules]="swiperModules" [options]="options" pagination="true" autoplay="true"
+      centered-slides="true" autoplay-delay="2500" autoplay-disable-on-interaction="false" spacebetween="10">
+      <swiper-slide *ngFor="let item of settingData">
+        <img class="swiperSlide_img" [src]="item" />
+      </swiper-slide>
+    </swiper-container>
+
+    <div class="center">
+      <img class="logo" src="../../../assets/images/logo.png" />
+    </div>
+
+    <div class="w_100" *ngIf="nopayment">
+      <div class="w_100" *ngFor="let item of lotteryData">
+        <p class="lotteryNo_text">Lottery No. {{item?._id}}</p>
+        <div class="watch_card">
+          <div class="center" style="gap: 10px;">
+            <div class="w_100 center" *ngFor="let img of item?.prize?.slice(0,3)">
+              <img class="watch_img" *ngIf="img?.product?.image[0]" [src]="img?.product?.image[0]" />
+            </div>
+          </div>
+
+          <div class="center flex_col">
+            <button class="rs_btn"><img class="rs_image1"
+                src="../../../assets/images/image.png">{{item?.price}}</button>
+            <div class="progressBar_div">
+              <div class="progress_bar" [ngStyle]="{'width':item?.progress+'%'}"></div>
+            </div>
+            <p class="rs_text1">{{item?.soldTicket}} / {{item?.capacity}}</p>
+            <button class="buy_btn" (click)="requestLottery(item,1)">Buy</button>
+          </div>
+
+        </div>
+
+        <div class="center flex_col">
+          <div class="card">
+            <p class="pcs_text">100{{currency}} X 10 pcs</p>
+            <p class="pt_text">100{{currency}} X 10 pcs</p>
+          </div>
+          <button class="buy_btn1" (click)="paymentPage()">Buy</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="w_100" *ngIf="!nopayment">
+      <div class="w_100" *ngFor="let item of lotteryData">
+        <p class="lotteryNo_text">Lottery No. {{item?._id}}</p>
+        <div class="watch_card">
+          <div class="center" style="gap: 10px;">
+            <div class="w_100 center" *ngFor="let img of item?.prize?.slice(0,3)">
+              <img class="watch_img1" *ngIf="img?.product?.image[0]" [src]="img?.product?.image[0]" />
+            </div>
+          </div>
+
+          <div class="center flex_col">
+            <p class="purchaseComplete_text">Purchase Complete</p>
+            <p class="goodLuck_text">Good Luck</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</ion-content>

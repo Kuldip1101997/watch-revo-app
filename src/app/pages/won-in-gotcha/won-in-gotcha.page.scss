@@ -1,0 +1,67 @@
+.mainBackground {
+    --background: #1B5D3B;
+    height: 100%;
+    width: 100%;
+}
+
+.back {
+    color: white;
+    font-size: 30px;
+    position: absolute;
+    top: 15px;
+    left: 10px;
+}
+
+.logo {
+    width: 82px;
+    height: 82px;
+    object-fit: contain;
+}
+
+.favouriteProducts_dev {
+    width: 160px;
+    height: 29px;
+    border-radius: 3px;
+    background: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin: 20px 0px 20px 0px;
+}
+
+.favourite_img {
+    color: black;
+    width: 17px;
+    height: 17px;
+    object-fit: contain;
+}
+
+.favouriteProducts_text {
+    font-weight: 400;
+    font-size: 16px;
+    color: #212121;
+    margin: 0px;
+}
+
+.card {
+    width: 307px;
+    border-radius: 4px;
+    background: white;
+    padding: 20px 20px 10px 20px;
+}
+
+.date_div {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.date_text {
+    font-weight: 400;
+    font-size: 16px;
+    color: #212121;
+    margin: 0px;
+}

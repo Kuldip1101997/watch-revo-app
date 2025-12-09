@@ -1,0 +1,10 @@
+<div class="card">
+  <img class="watch_img" [src]="item?.image[0]" (click)="productDetailsPage()" />
+  <div class="product_div">
+    <p class="name_text">{{item?.name}}</p>
+    <div class="rs_div">
+      <p class="pt_text">{{currency}} {{item?.price}}</p>
+      <ion-icon class="heart_icon" name="heart"></ion-icon>
+    </div>
+  </div>
+</div>

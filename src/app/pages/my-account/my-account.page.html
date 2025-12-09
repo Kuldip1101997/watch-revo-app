@@ -1,0 +1,177 @@
+<ion-content class="mainBackground">
+  <div style="padding:20px;">
+    <div class="center">
+      <img class="logo" src="../../../assets/images/logo.png" />
+    </div>
+  </div>
+
+  <div class="background_div">
+    <div class="mainSocialMediaLink_div">
+      <div>
+        <p class="email_text" *ngIf="userDetail">{{userDetail?.email}}</p>
+        <p class="phoneNumber_text" *ngIf="userDetail">{{userDetail?.phone}}</p>
+      </div>
+
+      <div class="socialMediaLink_div">
+        <img class="tiktok_img" src="../../../assets/images/tiktok.png" (click)="tiktokLink()" />
+        <img class="tiktok_img" src="../../../assets/images/instagram.png" (click)="instagramLink()" />
+      </div>
+    </div>
+
+    <app-my-tickets *ngIf="userDetail"></app-my-tickets>
+
+    <ion-select class="selectGender_text" [label]="'Your Language' | translate" [value]="langSelected"
+      (ionChange)="handleChange($event.target.value)" [cancelText]="'CANCEL' | translate" [okText]="'OK' | translate">
+      <ion-select-option value="en">English</ion-select-option>
+      <ion-select-option value="ja">Japanese</ion-select-option>
+      <ion-select-option value="ar">Arabic</ion-select-option>
+      <ion-select-option value="sp">Spanish</ion-select-option>
+    </ion-select>
+
+    <p class="category_text">{{'Category' | translate}}</p>
+
+    <div class="purchasedTicket_div" (click)="purchasedGachaTicket()" *ngIf="userDetail">
+      <div class="wallet_div">
+        <ion-icon class="wallet_icon" name="wallet-outline"></ion-icon>
+        <p class="purchasedTicket_text">{{'Purchased Gacha ticket' | translate}}</p>
+      </div>
+      <ion-icon class="forward_icon" name="chevron-forward-outline"></ion-icon>
+    </div>
+
+    <div class="purchasedTicket_div" (click)="purchasedItemPage()" *ngIf="userDetail">
+      <div class="wallet_div">
+        <ion-icon class="wallet_icon" name="wallet-outline"></ion-icon>
+        <p class="purchasedTicket_text">{{'Purchased item' | translate}}</p>
+      </div>
+      <ion-icon class="forward_icon" name="chevron-forward-outline"></ion-icon>
+    </div>
+
+    <div class="purchasedTicket_div" (click)="winningProductPage()" *ngIf="userDetail">
+      <div class="wallet_div">
+        <ion-icon class="wallet_icon" name="wallet-outline"></ion-icon>
+        <p class="purchasedTicket_text">{{'Winning Product' | translate}}</p>
+      </div>
+      <ion-icon class="forward_icon" name="chevron-forward-outline"></ion-icon>
+    </div>
+
+    <div class="purchasedTicket_div" (click)="favouriteProduct()" *ngIf="userDetail">
+      <div class="wallet_div">
+        <ion-icon class="wallet_icon" name="wallet-outline"></ion-icon>
+        <p class="purchasedTicket_text">{{'Favorite item' | translate}}</p>
+      </div>
+      <ion-icon class="forward_icon" name="chevron-forward-outline"></ion-icon>
+    </div>
+
+    <p class="category_text1" *ngIf="userDetail">{{'Category' | translate}}</p>
+
+    <div class="purchasedTicket_div" *ngIf="userDetail">
+      <div class="wallet_div">
+        <ion-icon class="wallet_icon" name="wallet-outline"></ion-icon>
+        <p class="purchasedTicket_text">{{'Credit card management' | translate}}</p>
+      </div>
+      <ion-icon class="forward_icon" name="chevron-forward-outline"></ion-icon>
+    </div>
+
+    <div class="purchasedTicket_div" (click)="addressManagementPage()" *ngIf="userDetail">
+      <div class="wallet_div">
+        <ion-icon class="wallet_icon" name="wallet-outline"></ion-icon>
+        <p class="purchasedTicket_text">{{'Address Management' | translate}}</p>
+      </div>
+      <ion-icon class="forward_icon" name="chevron-forward-outline"></ion-icon>
+    </div>
+
+    <div class="purchasedTicket_div" (click)="profilePage()" *ngIf="userDetail">
+      <div class="wallet_div">
+        <ion-icon class="wallet_icon" name="wallet-outline"></ion-icon>
+        <p class="purchasedTicket_text">{{'My Profile' | translate}}</p>
+      </div>
+      <ion-icon class="forward_icon" name="chevron-forward-outline"></ion-icon>
+    </div>
+
+    <!-- <div class="purchasedTicket_div" (click)="changeEmail()">
+      <div class="wallet_div">
+        <ion-icon class="wallet_icon" name="wallet-outline"></ion-icon>
+        <p class="purchasedTicket_text">Change your email address</p>
+      </div>
+      <ion-icon class="forward_icon" name="chevron-forward-outline"></ion-icon>
+    </div> -->
+
+    <p class="category_text1" *ngIf="userDetail">{{'Category' | translate}}</p>
+
+    <div class="purchasedTicket_div" (click)="aboutMyCompanyPage()">
+      <div class="wallet_div">
+        <ion-icon class="wallet_icon" name="wallet-outline"></ion-icon>
+        <p class="purchasedTicket_text">{{'About my company' | translate}}</p>
+      </div>
+      <ion-icon class="forward_icon" name="chevron-forward-outline"></ion-icon>
+    </div>
+
+    <div class="purchasedTicket_div" (click)="aboutShippingPage()">
+      <div class="wallet_div">
+        <ion-icon class="wallet_icon" name="wallet-outline"></ion-icon>
+        <p class="purchasedTicket_text">{{'About shipping' | translate}}</p>
+      </div>
+      <ion-icon class="forward_icon" name="chevron-forward-outline"></ion-icon>
+    </div>
+
+    <div class="purchasedTicket_div" (click)="contactUs()" *ngIf="userDetail">
+      <div class="wallet_div">
+        <ion-icon class="wallet_icon" name="wallet-outline"></ion-icon>
+        <p class="purchasedTicket_text">{{'Contact Us' | translate}}</p>
+      </div>
+      <ion-icon class="forward_icon" name="chevron-forward-outline"></ion-icon>
+    </div>
+
+    <p class="category_text1">{{'Category' | translate}}</p>
+
+    <div class="purchasedTicket_div" (click)="termsAndConditionsPage()">
+      <div class="wallet_div">
+        <ion-icon class="wallet_icon" name="wallet-outline"></ion-icon>
+        <p class="purchasedTicket_text">{{'Terms and Conditions' | translate}}</p>
+      </div>
+      <ion-icon class="forward_icon" name="chevron-forward-outline"></ion-icon>
+    </div>
+
+    <div class="purchasedTicket_div" (click)="privacyPolicyPage()">
+      <div class="wallet_div">
+        <ion-icon class="wallet_icon" name="wallet-outline"></ion-icon>
+        <p class="purchasedTicket_text">{{'Privacy Policy' | translate}}</p>
+      </div>
+      <ion-icon class="forward_icon" name="chevron-forward-outline"></ion-icon>
+    </div>
+
+    <div class="purchasedTicket_div" (click)="specifiedCommercialTransactionsPage()">
+      <div class="wallet_div">
+        <ion-icon class="wallet_icon" name="wallet-outline"></ion-icon>
+        <p class="purchasedTicket_text">{{'Specified Commercial Transactions' | translate}}</p>
+      </div>
+      <ion-icon class="forward_icon" name="chevron-forward-outline"></ion-icon>
+    </div>
+
+    <div class="purchasedTicket_div" (click)="logOut()" *ngIf="userDetail">
+      <div class="wallet_div">
+        <ion-icon class="wallet_icon" name="wallet-outline"></ion-icon>
+        <p class="purchasedTicket_text">{{'Log out' | translate}}</p>
+      </div>
+      <ion-icon class="forward_icon" name="chevron-forward-outline"></ion-icon>
+    </div>
+
+    <div class="purchasedTicket_div" (click)="deleteAccountpopup()" *ngIf="userDetail">
+      <div class="wallet_div">
+        <ion-icon class="wallet_icon" name="wallet-outline"></ion-icon>
+        <p class="purchasedTicket_text">{{'Delete Account' | translate}}</p>
+      </div>
+      <ion-icon class="forward_icon" name="chevron-forward-outline"></ion-icon>
+    </div>
+
+    <ion-button class="signIn_btn" *ngIf="!userDetail" (click)="signInPage()">{{'Sign in' | translate}}</ion-button>
+
+    <ion-alert isOpen={{openalert}} class="custom-alert" [header]="'Are you sure you want to log out ?' | translate"
+      [buttons]="alertButtons" (didDismiss)="openalert=false" mode="ios"></ion-alert>
+
+  </div>
+
+  <ion-alert isOpen={{deleteccountpopup}} class="custom-alert"
+    [header]="'Are you sure you want to delete your account? All your data will be erased from WatchRevo records permanently' | translate"
+    (didDismiss)="deleteccountpopup=false" [buttons]="alertButtonss" mode="ios"></ion-alert>
+</ion-content>

@@ -1,0 +1,62 @@
+<ion-content class="mainBackground">
+
+  <div style="padding: 10px 0px 0px 10px;">
+    <ion-icon class="back" (click)="goBack()" name="chevron-back-outline"></ion-icon>
+  </div>
+
+  <div style="padding:20px; ">
+    <div class="background_div">
+      <p class="contact_text">{{'CONTACT' | translate}}</p>
+
+      <form class="w_100" #contactForm="ngForm">
+        <div class="nameInput_div">
+          <p class="name_text">{{'Name' | translate}}</p>
+          <ion-input class="name_input" type="text" name="name" [(ngModel)]="contactModel.name" #name="ngModel"
+            [placeholder]="'Name' | translate" required></ion-input>
+          <p class="validField" *ngIf="submitted && name.errors?.['required']">{{'Name is required' | translate}}.</p>
+        </div>
+
+        <div class="telephoneNumber_div">
+          <p class="name_text">{{'Telephone number' | translate}}</p>
+          <ion-input class="name_input" type="number" name="phone" [(ngModel)]="contactModel.phone"
+            [placeholder]="'Telephone number' | translate" #phone="ngModel"></ion-input>
+        </div>
+
+        <div class="telephoneNumber_div">
+          <p class="name_text">{{'Email address' | translate}}</p>
+          <ion-input class="name_input" type="email" name="email" [(ngModel)]="contactModel.email" #email="ngModel"
+            [placeholder]="'Email address' | translate" required></ion-input>
+          <p class="validField" *ngIf="submitted && email.errors?.['required']">
+            {{'Email address is required' | translate}}.</p>
+        </div>
+
+        <div class="telephoneNumber_div">
+          <p class="name_text">{{'Subject' | translate}}</p>
+          <ion-input class="name_input" type="text" name="subject" [(ngModel)]="contactModel.subject" #subject="ngModel"
+            [placeholder]="'Subject' | translate" required></ion-input>
+          <p class="validField" *ngIf="submitted && subject.errors?.['required']">{{'Subject is required' | translate}}.
+          </p>
+        </div>
+
+        <div class="telephoneNumber_div">
+          <p class="name_text">{{'Order ID' | translate}}</p>
+          <ion-input class="name_input" type="text" name="orderid" [(ngModel)]="contactModel.orderid"
+            [placeholder]="'Order ID' | translate" #orderid="ngModel"></ion-input>
+        </div>
+
+        <div class="message_div">
+          <p class="name_text">{{'Inquiry details' | translate}}</p>
+          <textarea class="message_text" rows="5" name="description" [(ngModel)]="contactModel.description"
+            [placeholder]="'Inquiry details' | translate" #description="ngModel" required></textarea>
+          <p class="validField" *ngIf="submitted && description.errors?.['required']">
+            {{'Inquiry details is required' | translate}}.</p>
+        </div>
+
+        <div class="center">
+          <ion-button class="confirm_btn" (click)="createInquery(contactForm)">{{'confirm' | translate}}</ion-button>
+        </div>
+      </form>
+
+    </div>
+  </div>
+</ion-content>

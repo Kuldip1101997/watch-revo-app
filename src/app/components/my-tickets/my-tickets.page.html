@@ -1,0 +1,46 @@
+<div class="mainTicket_div" *ngIf="userDetail">
+  <!-- <ion-icon class="rs_image3" name="ticket-outline"></ion-icon> -->
+  <!-- <ion-icon class="rs_image3" name="add-circle-outline"></ion-icon> -->
+  <div class="ticket_div">
+    <ion-grid class="pad_0">
+      <ion-row>
+
+        <ion-col size="2" class="right">
+          <div class="ticketIcon_div" (click)="gotobuticket()">
+            <ion-icon class="rs_image3" name="add-circle-outline"></ion-icon>
+          </div>
+        </ion-col>
+        <ion-col size="2" class="center">
+          <div class="ticketIcon_div">
+            <ion-img src="../../../assets/images/bronze_ticket.png" style="object-fit: contain;"></ion-img>
+            <p class="ticketNumber_text">{{userDetail?.wallet?.Bronze || 0}}</p>
+          </div>
+        </ion-col>
+        <ion-col size="2" class="center">
+          <div class="ticketIcon_div">
+            <ion-img src="../../../assets/images/silver_ticket.png" style="object-fit: contain;"></ion-img>
+            <p class="ticketNumber_text">{{userDetail?.wallet?.Silver|| 0}}</p>
+          </div>
+        </ion-col>
+        <ion-col size="2" class="center">
+          <div class="ticketIcon_div">
+            <ion-img src="../../../assets/images/gold_ticket.png" style="object-fit: contain;"></ion-img>
+            <p class="ticketNumber_text">{{userDetail?.wallet?.Gold|| 0}}</p>
+          </div>
+        </ion-col>
+        <ion-col size="2" class="center">
+          <div class="ticketIcon_div">
+            <ion-img src="../../../assets/images/platinam_ticket.png" style="object-fit: contain;"></ion-img>
+            <p class="ticketNumber_text">{{userDetail?.wallet?.Platinam|| 0}}</p>
+          </div>
+        </ion-col>
+        <ion-col size="2" class="center">
+          <div class="ticketIcon_div">
+            <ion-img src="../../../assets/images/diamond_ticket.png" style="object-fit: contain;"></ion-img>
+            <p class="ticketNumber_text">{{userDetail?.wallet?.Diamond|| 0}}</p>
+          </div>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </div>
+</div>

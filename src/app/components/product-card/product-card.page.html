@@ -1,0 +1,14 @@
+<div class="card">
+  <img class="watch_img" [src]="item?.image[0]" (click)="productDetailsPage()" />
+  <div class="product_div">
+    <p class="name_text">{{item?.name}}</p>
+    <div class="rs_div">
+      <p class="pt_text">{{currency}} {{item?.price}}</p>
+      <div (click)="toggleFavourite()">
+        <ion-icon *ngIf="!item?.favouritelist.includes(userDetail?._id)" class="heart_icon"
+          name="heart-outline"></ion-icon>
+        <ion-icon *ngIf="item?.favouritelist.includes(userDetail?._id)" class="heart_icon1" name="heart"></ion-icon>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,67 @@
+<ion-tabs (ionTabsWillChange)="selected($event)">
+
+  <ion-tab-bar slot="bottom">
+    <ion-tab-button tab="home">
+      <div class="tabsSelected center" *ngIf="currentTabs==='home'">
+        <ion-icon class="icon" aria-hidden="true" src="../../assets/tabsIcon/tabs-icon-1selected.svg"></ion-icon>
+        <p class="tabsSelected_name1">{{'Store' | translate}}</p>
+      </div>
+      <div class="tabsSelected center" *ngIf="currentTabs!=='home'">
+        <ion-icon class="icon" aria-hidden="true" src="../../assets/tabsIcon/tabs-icon-1.svg"></ion-icon>
+        <p class="tabsSelected_name">{{'Store' | translate}}</p>
+      </div>
+    </ion-tab-button>
+
+    <ion-tab-button tab="winning-result">
+      <div class="tabsSelected center" *ngIf="currentTabs==='winning-result'">
+        <ion-icon class="icon" aria-hidden="true" src="../../assets/tabsIcon/tabs-icon-2selected.svg"></ion-icon>
+        <p class="tabsSelected_name1">{{'Winning Result' | translate}}</p>
+      </div>
+      <div class="tabsSelected center" *ngIf="currentTabs!=='winning-result'">
+        <ion-icon class="icon" aria-hidden="true" src="../../assets/tabsIcon/tabs-icon-2.svg"></ion-icon>
+        <p class="tabsSelected_name">{{'Winning Result' | translate}}</p>
+      </div>
+    </ion-tab-button>
+
+    <ion-tab-button tab="lottery">
+      <!-- <div class="tabsSelected center" *ngIf="currentTabs==='lottery'">
+
+        <ion-img src="../../assets/images/main-logo.png" style="
+        width: 100%;
+        object-fit: contain;
+        margin-top: -20px;"></ion-img>
+        <p class="tabsSelected_name1" style="margin-top: 0px;margin-bottom: 10px;">Lottery</p>
+      </div> -->
+      <div class="tabsSelected center">
+        <!-- <ion-icon class="icon" aria-hidden="true" src="../../assets/tabsIcon/tabs-icon-3.svg"></ion-icon> -->
+        <ion-img src="../../assets/images/main-logo.png" style="
+          width: 100%;
+          object-fit: contain;
+       "></ion-img>
+        <p class="tabsSelected_name" style="margin-top: 0px;margin-bottom: 10px">{{'Lottery' | translate}}</p>
+      </div>
+    </ion-tab-button>
+
+    <ion-tab-button tab="notification">
+      <div class="tabsSelected center" *ngIf="currentTabs==='notification'">
+        <ion-icon class="icon" aria-hidden="true" src="../../assets/tabsIcon/tabs-icon-4selected.svg"></ion-icon>
+        <p class="tabsSelected_name1">{{'Notification' | translate}}</p>
+      </div>
+      <div class="tabsSelected center" *ngIf="currentTabs!=='notification'">
+        <ion-icon class="icon" aria-hidden="true" src="../../assets/tabsIcon/tabs-icon-4.svg"></ion-icon>
+        <p class="tabsSelected_name">{{'Notification' | translate}}</p>
+      </div>
+    </ion-tab-button>
+
+    <ion-tab-button tab="my-account">
+      <div class="tabsSelected center" *ngIf="currentTabs==='my-account'">
+        <ion-icon class="icon" aria-hidden="true" src="../../assets/tabsIcon/tabs-icon-5selected.svg"></ion-icon>
+        <p class="tabsSelected_name1">{{'My Account' | translate}}</p>
+      </div>
+      <div class="tabsSelected center" *ngIf="currentTabs!=='my-account'">
+        <ion-icon class="icon" aria-hidden="true" src="../../assets/tabsIcon/tabs-icon-5.svg"></ion-icon>
+        <p class="tabsSelected_name">{{'My Account' | translate}}</p>
+      </div>
+    </ion-tab-button>
+  </ion-tab-bar>
+</ion-tabs>

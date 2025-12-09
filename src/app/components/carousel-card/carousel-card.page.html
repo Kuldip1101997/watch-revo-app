@@ -1,0 +1,8 @@
+<swiper-container [modules]="swiperModules" [options]="options" pagination="true" autoplay="true" centered-slides="true"
+  autoplay-delay="2500" autoplay-disable-on-interaction="false" spacebetween="10">
+  <swiper-slide *ngFor="let item of settingData">
+    <a [href]="item.link" target="_blank">
+      <img class="swiperSlide_img" [src]="item?.img" />
+    </a>
+  </swiper-slide>
+</swiper-container>

@@ -1,0 +1,100 @@
+<ion-content class="mainBackground">
+  <div style="padding:20px;">
+
+    <app-carousel-card></app-carousel-card>
+
+    <div class="center">
+      <img class="logo" src="../../../assets/images/logo.png" />
+    </div>
+
+    <app-my-tickets *ngIf="userDetail"></app-my-tickets>
+
+    <div class="watch_card">
+      <ion-grid class="pad_0" *ngFor="let item of lotteryIdData">
+        <ion-row *ngIf="item?.type==='product'" style="margin-bottom: 20px;">
+          <ion-col size="4" class="pad_0">
+            <img class="watch_img" [src]="item?.product_image ||item?.product?.image[0]" />
+          </ion-col>
+          <ion-col size="8" style="padding: 0px 0px 0px 20px;">
+            <p class="st_text">{{item?.prizeNumber}}</p>
+            <p class="productName_text">{{item?.product_name || item?.product?.name}}</p>
+          </ion-col>
+        </ion-row>
+        <ion-row *ngIf="item?.type==='point'">
+          <ion-col size="12" class="pad_0">
+            <div class="price_div">
+              <p class="th_text">{{item?.prizeNumber}}</p>
+              <p class="th_text">{{item?.point}} {{'Ticket' | translate}}</p>
+              <!-- {{currency}} -->
+              <p class="th_text">{{item?.person}}{{'Person' | translate}}</p>
+            </div>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+
+      <div class="center flex_col">
+        <!-- <div class="rs_btn"><ion-img style="width: 50px;object-fit: contain;"
+            [src]="'../../../assets/images/'+lotteryData?.rank_type?.toLowerCase()+'_ticket.png'"></ion-img>{{cartTotal}}
+        </div> -->
+        <div class="rs_btn" style="height: 26px;margin-top: 10px;">
+          <ion-img style="width: 50px;object-fit: contain;"
+            [src]="'../../../assets/images/'+lotteryData?.rank_type?.toLowerCase()+'_ticket.png'"></ion-img>
+          {{cartTotal}}
+        </div>
+        <div class="progressBar_div">
+          <div class="progress_bar" [ngStyle]="{'width':lotteryData.progress+'%'}"></div>
+        </div>
+
+        <p class="rs_text1">{{lotteryData?.soldTicket}} / {{lotteryData?.capacity}}</p>
+      </div>
+
+      <div class="buyButton_div">
+        <!-- <div class="right">
+          <div class="remove_div" (click)="removeItem(lotteryData)">
+            <ion-icon class="remove_icon" name="remove-outline"></ion-icon>
+          </div>
+          <input class="input_text mar_0" type="number" min="1" name="qty" [(ngModel)]="lotteryData.qty"
+            (ngModelChange)="addQtyTotal(lotteryData)" />
+          <div class="add_div" (click)="addItem(lotteryData)">
+            <ion-icon class="remove_icon" name="add-outline"></ion-icon>
+          </div>
+        </div> -->
+
+        <button class="buy_btn" (click)="requestLottery(lotteryData); lotteryLists=lotteryData">{{'Buy' |
+          translate}}</button>
+      </div>
+    </div>
+  </div>
+
+  <ion-modal [isOpen]="isAlertOpen" (didDismiss)="isAlertOpen=false" cssClass="calendar">
+    <ng-template>
+      <ion-content class="ion-padding content" style="--background: white !important;">
+        <div class="h_100 w_100 center">
+          <div class="mainIonContent_div">
+            <div class="w_100" style="position: relative;">
+              <!-- <ion-icon class="close_icon" name="close" (click)="isAlertOpen=false"></ion-icon> -->
+
+              <div class="w_100">
+                <p class="lotteryNo_text1">{{'Lottery No' | translate}}. {{lotteryLists?._id}}</p>
+                <div class="watch_card">
+                  <div class="center" style="gap: 10px;">
+                    <div class="w_100 center" *ngFor="let img of lotteryLists?.prize?.slice(0,3)">
+                      <img class="watch_img1" *ngIf="img?.product?.image[0]" [src]="img?.product?.image[0]" />
+                    </div>
+                  </div>
+
+                  <div class="center flex_col">
+                    <p class="purchaseComplete_text">{{'Purchase Complete' | translate}}</p>
+                    <p class="goodLuck_text">{{'Good Luck' | translate}}</p>
+                    <ion-button class="ok_btn" (click)="isAlertOpen=false">{{'OK' | translate}}</ion-button>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+</ion-content>

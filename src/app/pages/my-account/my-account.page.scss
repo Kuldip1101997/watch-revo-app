@@ -1,0 +1,229 @@
+.mainBackground {
+    --background: #1B5D3B;
+    height: 100%;
+    width: 100%;
+}
+
+.logo {
+    width: 71px;
+    height: 71px;
+    object-fit: contain;
+}
+
+.background_div {
+    background: #E6E6EB;
+    padding: 20px;
+    width: 100%;
+    // min-height: 550px;
+    min-height: 600px;
+}
+
+.email_text {
+    font-weight: 400;
+    font-size: 10px;
+    color: #070707;
+    margin: 0px;
+}
+
+.phoneNumber_text {
+    width: 77px;
+    height: 22px;
+    border-radius: 6px;
+    background: #F5F5F5;
+    margin: 10px 0px 0px 0px;
+    font-weight: 400;
+    font-size: 10px;
+    color: #070707;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.pointsHeld_div {
+    width: 100%;
+    background: white;
+    border: 1px solid black;
+    border-radius: 8px;
+    box-shadow: 0px 4px 4px 0px #00000040;
+    padding: 20px;
+    margin: 20px 0px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.pointsHeld_text {
+    font-weight: 400;
+    font-size: 16px;
+    color: black;
+    margin: 0px;
+}
+
+.rs_text {
+    font-weight: 400;
+    font-size: 16px;
+    color: black;
+    margin: 10px 0px;
+}
+
+.rs_btn {
+    width: 81px !important;
+    height: 26px !important;
+    --background: #A5A5A5;
+    --border-radius: 10px;
+    margin: 0px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.rs_image {
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
+}
+
+.purchasePoint_text {
+    font-weight: 400;
+    font-size: 12px;
+    color: #000000;
+    margin: 0px 0px 0px 0px;
+}
+
+.category_text {
+    font-weight: 400;
+    font-size: 16px;
+    color: #070707;
+    margin: 0px 0px 5px 0px;
+}
+
+.category_text1 {
+    font-weight: 400;
+    font-size: 16px;
+    color: #070707;
+    margin: 20px 0px 5px 0px;
+}
+
+.purchasedTicket_div {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0px;
+    border-bottom: 1px solid #BEBEBE;
+}
+
+.wallet_div {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 10px;
+}
+
+.wallet_icon {
+    font-size: 20px;
+    color: #626262;
+}
+
+.purchasedTicket_text {
+    font-weight: 400;
+    font-size: 12px;
+    color: #070707;
+    margin: 0px;
+}
+
+.forward_icon {
+    font-size: 20px;
+    color: black;
+}
+
+.mainTicket_div {
+    width: 100%;
+    // background: #093004;
+    // height: 50px;
+    margin: 20px 0px;
+    display: flex;
+    justify-content: end;
+    align-items: center;
+    // padding: 10px;
+    position: relative;
+}
+
+.ticket_div {
+    background: white;
+    width: 95%;
+    height: 30px;
+    border-radius: 15px;
+}
+
+.ticketIcon_div {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+
+.ticketNumber_text {
+    margin: 0px;
+    font-size: 16px;
+    font-weight: 400;
+    color: black;
+}
+
+.socialMediaLink_div {
+    // padding-top: 20px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+}
+
+.tiktok_img {
+    height: 30px;
+    width: 30px;
+    object-fit: contain;
+}
+
+.mainSocialMediaLink_div {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.rs_image3 {
+    font-size: 25px;
+    color: black;
+    position: absolute;
+    top: 3px;
+    left: 0px;
+}
+
+.signIn_btn {
+    --border-radius: 10px;
+    --background: black;
+    color: white;
+    text-align: center;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    width: 100%;
+    margin: 20px 0px 0px 0px;
+    height: 50px;
+    text-transform: none;
+    --box-shadow: none;
+}
+
+.selectGender_text {
+    width: 100%;
+    height: 50px;
+    border-radius: 5px;
+    background: white;
+    padding: 0px 10px 0px 20px !important;
+    font-size: 13px;
+    font-weight: 400;
+    color: #555555;
+    margin: 10px 0px 20px 0px;
+}

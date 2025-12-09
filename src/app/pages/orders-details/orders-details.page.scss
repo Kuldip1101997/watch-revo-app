@@ -1,0 +1,110 @@
+// ion-header {
+//     background: white;
+//     // height: 64px;
+//     display: flex;
+//     justify-content: flex-start;
+//     align-items: center;
+// }
+
+ion-toolbar {
+    --background: white;
+    // height: 64px;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    box-shadow: 0px 3px 8px 0px #0000001F !important;
+}
+
+// .header-md {
+//     -webkit-box-shadow: none !important;
+//     box-shadow: none !important;
+// }
+
+.mainHeader_div {
+    width: 100%;
+    padding: 20px;
+}
+
+.mainHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.back_icon {
+    height: 25px;
+    width: 25px;
+    color: black;
+}
+
+.cart_text {
+    font-size: 20px;
+    font-weight: 500;
+    color: black;
+    margin: 0px;
+    padding-left: 10px;
+}
+
+.mainBackground {
+    --background: white;
+    height: 100%;
+    width: 100%;
+}
+
+.mainOffDiv {
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-start;
+    flex-direction: column;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+.cement_text {
+    font-size: 24px;
+    font-weight: 600;
+    color: black;
+    margin: 0px;
+}
+
+.off_text {
+    font-size: 18px;
+    font-weight: 600;
+    color: black;
+    margin: 0px;
+    padding-top: 10px;
+}
+
+.mainProductInformationDiv {
+    margin-top: 20px;
+}
+
+.productInformationDiv {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.productInformation_text {
+    font-size: 18px;
+    font-weight: 500;
+    color: black;
+    margin: 0px;
+}
+
+.countryOfOrigin_text {
+    font-size: 14px;
+    font-weight: 500;
+    color: black;
+    margin: 0px;
+    padding-top: 10px;
+}
+
+.india_text {
+    font-size: 14px;
+    font-weight: 400;
+    color: #87848A;
+    margin: 0px;
+    padding-top: 5px;
+}

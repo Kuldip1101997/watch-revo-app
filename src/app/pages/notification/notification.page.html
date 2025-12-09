@@ -1,0 +1,22 @@
+<ion-content style="--background: white !important;">
+  <div class="mainBackground">
+    <div class="center">
+      <img class="logo" src="../../../assets/images/logo.png" />
+    </div>
+  </div>
+
+  <div class="mainBackground1">
+    <p class="notifications_text">{{'Notifications' | translate}}</p>
+    <ion-grid class="ionGrid_div" *ngFor="let item of notificationList" (click)="lotteryAndProductDetailsPage(item)">
+      <ion-row>
+        <ion-col size="11" class="pad_0">
+          <p class="loremIpsum_text">{{item?.notification}}</p>
+          <p class="minAgo">{{moment(item?.createdAt).format("DD-MM-YYYY, hh:mm:ss")}}</p>
+        </ion-col>
+        <ion-col size="1" class="pad_0 center">
+          <ion-icon class="forward_icon" name="chevron-forward-outline"></ion-icon>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </div>
+</ion-content>
